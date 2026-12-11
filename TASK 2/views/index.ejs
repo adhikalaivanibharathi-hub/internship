@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration</title>
+</head>
+
+<body style="
+    font-family: Arial;
+    background-color: lightcyan;
+    padding: 40px;
+">
+
+<div style="
+    width: 400px;
+    margin: auto;
+    background: palevioletred;
+    padding: 30px;
+    border-radius: 10px;
+">
+
+<h2 style="text-align:center;">
+    User Registration
+</h2>
+
+<!-- Server-side errors -->
+
+<% if (typeof errors !== "undefined") { %>
+
+    <div style="color:red;">
+
+        <% errors.forEach(error => { %>
+
+            <p><%= error %></p>
+
+        <% }) %>
+
+    </div>
+
+<% } %>
+
+
+<form action="/submit"
+      method="POST"
+      onsubmit="return validateForm()">
+
+<label>Name:</label>
+
+<input
+    type="text"
+    id="name"
+    name="name"
+    style="width:100%; padding:8px; margin:8px 0;"
+>
+
+<label>Email:</label>
+
+<input
+    type="text"
+    id="email"
+    name="email"
+    style="width:100%; padding:8px; margin:8px 0;"
+>
+
+<label>Age:</label>
+
+<input
+    type="number"
+    id="age"
+    name="age"
+    style="width:100%; padding:8px; margin:8px 0;"
+>
+
+<label>Password:</label>
+
+<input
+    type="password"
+    id="password"
+    name="password"
+    style="width:100%; padding:8px; margin:8px 0;"
+>
+
+<label>Gender:</label>
+
+<select
+    id="gender"
+    name="gender"
+    style="width:100%; padding:8px; margin:8px 0;">
+
+<option value="">Select Gender</option>
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+<option value="Other">Other</option>
+
+</select>
+
+<p id="error"
+   style="color:red;">
+</p>
+
+<button
+    type="submit"
+    style="
+        width:100%;
+        padding:10px;
+        background-color:blue;
+        color:white;
+        border:none;
+        border-radius:5px;
+    ">
+    Register
+</button>
+
+</form>
+
+</div>
+
+
+<script>
+
+function validateForm() {
+
+    let name = document.getElementById("name").value.trim();
+
+    let email = document.getElementById("email").value.trim();
+
+    let age = document.getElementById("age").value;
+
+    let password = document.getElementById("password").value;
+
+    let gender = document.getElementById("gender").value;
+
+    let error = "";
+
+
+    if (name === "") {
+
+        error = "Name is required";
+
+    }
+
+    else if (!email.includes("@")) {
+
+        error = "Enter a valid email";
+
+    }
+
+    else if (age === "" || age < 18) {
+
+        error = "Age must be 18 or above";
+
+    }
+
+    else if (password.length < 6) {
+
+        error = "Password must be at least 6 characters";
+
+    }
+
+    else if (gender === "") {
+
+        error = "Please select gender";
+
+    }
+
+
+    if (error !== "") {
+
+        document.getElementById("error").innerText = error;
+
+        return false;
+
+    }
+
+    return true;
+}
+
+</script>
+
+</body>
+</html>

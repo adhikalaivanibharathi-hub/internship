@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Weather Application</h1>
+        <p>Check weather information of any city</p>
+
+        <input
+            type="text"
+            id="city"
+            placeholder="Enter city name"
+        >
+
+        <button onclick="getWeather()">Get Weather</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function getWeather() {
+
+            const city = document.getElementById("city").value.trim();
+            const result = document.getElementById("result");
+
+            if (!city) {
+                result.innerHTML = "Please enter a city name.";
+                return;
+            }
+
+            result.innerHTML = "Loading weather information...";
+
+            try {
+                const response = await fetch(
+                    `/api/weather?city=${encodeURIComponent(city)}`
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Something went wrong");
+                }
+
+                result.innerHTML = `
+                    <h2>${data.city}, ${data.country}</h2>
+                    <h1>${data.temperature} °C</h1>
+                    <p>Weather: ${data.description}</p>
+                    <p>Humidity: ${data.humidity}%</p>
+                    <p>Wind Speed: ${data.wind} m/s</p>
+                `;
+
+            } catch (error) {
+                result.innerHTML = `<p>${error.message}</p>`;
+            }
+        }
+    </script>
+
+</body>
+</html>

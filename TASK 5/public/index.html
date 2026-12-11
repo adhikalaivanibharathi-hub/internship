@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>API Integration</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>API User Management</h1>
+            <p>RESTful API Integration with Front-End</p>
+        </header>
+
+        <!-- Add User Form -->
+        <section class="form-section">
+
+            <h2>Add User</h2>
+
+            <form id="userForm">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter email"
+                    required
+                >
+
+                <button type="submit">
+                    Add User
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Update User Form -->
+        <section class="form-section">
+
+            <h2>Update User</h2>
+
+            <form id="updateForm">
+
+                <input
+                    type="number"
+                    id="updateId"
+                    placeholder="User ID"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="updateName"
+                    placeholder="New name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="updateEmail"
+                    placeholder="New email"
+                    required
+                >
+
+                <button type="submit">
+                    Update User
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- User List -->
+        <section class="users-section">
+
+            <div class="title-row">
+
+                <h2>Users</h2>
+
+                <button onclick="fetchUsers()">
+                    Refresh Data
+                </button>
+
+            </div>
+
+            <div id="userList"></div>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

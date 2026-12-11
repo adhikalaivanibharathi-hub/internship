@@ -1,0 +1,118 @@
+body {
+    background: #f5f7fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+
+/* Hero section */
+
+.hero {
+    background: linear-gradient(135deg, #0d6efd, #6610f2);
+    color: white;
+
+    padding: 80px 20px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.hero p {
+    margin-top: 15px;
+}
+
+
+/* Card */
+
+.card {
+    border: none;
+    border-radius: 15px;
+}
+
+
+/* Error message */
+
+.error-message {
+    color: #dc3545;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+
+/* Valid input */
+
+.valid {
+    border: 2px solid #198754 !important;
+}
+
+
+/* Invalid input */
+
+.invalid {
+    border: 2px solid #dc3545 !important;
+}
+
+
+/* Password strength */
+
+#passwordStrength {
+    font-weight: bold;
+}
+
+
+/* Password progress */
+
+.progress {
+    height: 8px;
+}
+
+
+/* Button animation */
+
+.btn {
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+
+/* Table */
+
+table {
+    vertical-align: middle;
+}
+
+
+/* Footer */
+
+footer {
+    margin-top: 40px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .hero {
+        padding: 50px 15px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+}
